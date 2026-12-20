@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>NovaMind AI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2b37e8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="NovaMind">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eceef4;--panel:#f8f9fc;--ink:#141c33;--mute:#5d6683;--line:#d3d8e6;--accent:#2b37e8;--accent-ink:#fff;--ok:#0a8f68;--warn:#b86e00;--code:#e4e7f1;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1424;--panel:#171d33;--ink:#e8ebf7;--mute:#98a1c2;--line:#2a3252;--accent:#7f89ff;--accent-ink:#0f1424;--ok:#43d6a6;--warn:#ffb347;--code:#10162a}}
+:root[data-theme="dark"]{--bg:#0f1424;--panel:#171d33;--ink:#e8ebf7;--mute:#98a1c2;--line:#2a3252;--accent:#7f89ff;--accent-ink:#0f1424;--ok:#43d6a6;--warn:#ffb347;--code:#10162a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.55 "Public Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;margin:0;letter-spacing:-.01em}
+.app{display:grid;grid-template-columns:290px minmax(0,1fr);min-height:100vh;max-width:1180px;margin:0 auto}
+aside{padding:28px 20px;border-right:1px solid var(--line)}
+.brand h1{font-size:28px;line-height:1}
+.brand p{margin:6px 0 24px;color:var(--mute);font-size:14px}
+.depts{display:flex;flex-direction:column;gap:6px}
+.dept{all:unset;cursor:pointer;display:block;padding:10px 12px;border-radius:8px;border:1px solid transparent}
+.dept b{display:block;font-weight:600}
+.dept span{display:block;color:var(--mute);font-size:13px}
+.dept:hover{background:var(--panel)}
+.dept[aria-pressed="true"]{background:var(--panel);border-color:var(--accent);box-shadow:inset 4px 0 0 var(--accent)}
+.dept:focus-visible,button:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+main{padding:28px 24px 60px;min-width:0}
+.composer{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+.composer h2{font-size:22px}
+.composer .sub{color:var(--mute);margin:2px 0 12px;font-size:14px}
+textarea{width:100%;min-height:96px;resize:vertical;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;padding:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{all:unset;cursor:pointer;font-size:13px;padding:5px 10px;border:1px dashed var(--mute);border-radius:99px;color:var(--mute)}
+.chip:hover{color:var(--ink);border-color:var(--ink)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.go{all:unset;cursor:pointer;background:var(--accent);color:var(--accent-ink);font-weight:600;padding:10px 18px;border-radius:8px}
+.go[disabled]{opacity:.5;cursor:default}
+.note{color:var(--mute);font-size:13px}
+.warn{color:var(--warn)}
+.empty{margin:36px 0;color:var(--mute);text-align:center}
+.order{margin-top:18px;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.order header{display:flex;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.order header h3{font-size:16px}
+.order header .cmd{color:var(--mute);font-size:13px;margin-top:2px;overflow-wrap:anywhere}
+.state{font-size:13px;font-weight:600;white-space:nowrap}
+.state.run{color:var(--warn)}.state.done{color:var(--ok)}
+.out{padding:14px 16px;overflow-wrap:anywhere}
+.out p{margin:0 0 10px}.out h4{font:700 16px "Bricolage Grotesque",sans-serif;margin:14px 0 6px}
+.out ul{margin:0 0 10px;padding-left:20px}
+.out code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:13px}
+.out pre{background:var(--code);padding:12px;border-radius:8px;overflow-x:auto;margin:0 0 10px}
+.out pre code{padding:0;background:none}
+.tw{overflow-x:auto;margin-bottom:10px}
+table{border-collapse:collapse;font-size:14px}th,td{border:1px solid var(--line);padding:6px 10px;text-align:left}th{background:var(--code)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;padding:10px 16px;border-top:1px solid var(--line)}
+.acts button{all:unset;cursor:pointer;font-size:13px;font-weight:500;padding:5px 11px;border:1px solid var(--line);border-radius:6px}
+.acts button:hover{border-color:var(--accent);color:var(--accent)}
+.acts button[disabled]{opacity:.4;cursor:default}
+[hidden]{display:none!important}
+.tabs{display:flex;gap:8px;margin-bottom:16px}
+.tabs button,.ghost{all:unset;cursor:pointer;font-weight:600;padding:8px 14px;border:1px solid var(--line);border-radius:8px}
+.tabs button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ghost[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
+.tabs button:focus-visible,.ghost:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.log{display:flex;flex-direction:column;gap:10px;max-height:52vh;overflow-y:auto;padding:4px 0 8px}
+.bub{max-width:85%;padding:10px 14px;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.bub.ai{align-self:flex-start;background:var(--bg);border:1px solid var(--line)}
+.bub.me{align-self:flex-end;background:var(--accent);color:var(--accent-ink)}
+.bub.warn{color:var(--warn)}
+#cin{min-height:64px;margin-top:6px}
+#chat .row{margin-top:10px}
+.game iframe{width:100%;height:460px;border:1px solid var(--line);border-radius:8px;background:#000;display:block}
+.bub:has(.game){width:85%}
+.out a,.bub a{color:var(--accent)}
+#key,#model{width:100%;margin:6px 0;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;padding:10px 12px}
+#cfg{margin-bottom:16px}
+@media (max-width:760px){.app{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid var(--line);padding:18px 14px 12px}.brand p{margin-bottom:12px}.depts{flex-direction:row;overflow-x:auto;padding-bottom:6px}.dept{flex:0 0 auto;border:1px solid var(--line)}.dept span{display:none}main{padding:18px 14px 50px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+ <div class="brand"><h1>NovaMind AI</h1><p>Siz söyleyin, biz yapalım.</p></div>
+ <div class="depts" id="depts" role="group" aria-label="Birimler"></div>
+</aside>
+<main>
+ <nav class="tabs"><button id="tab-chat" aria-pressed="true" onclick="tab('chat')">Sohbet</button><button id="tab-order" aria-pressed="false" onclick="tab('order')">İş emirleri</button><button class="ghost" id="web" aria-pressed="true" style="margin-left:auto" hidden>İnternet araması: açık</button><button class="ghost" id="inst" hidden>Uygulama olarak yükle</button><button class="ghost" id="setb">Ayarlar</button></nav>
+ <section id="cfg" class="composer" hidden><h2>Ayarlar</h2><p class="sub">Yapay zeka kendi Anthropic API anahtarınızla çalışır. Anahtar yalnızca bu tarayıcıda saklanır ve doğrudan Anthropic’e gönderilir; sizin cihazınız dışında kimseye uğramaz.</p><label for="key">API anahtarı</label><input id="key" type="password" autocomplete="off" placeholder="sk-ant-…"><label for="model">Model</label><input id="model" type="text"><div class="row" style="margin-top:8px"><button class="go" id="ksave">Kaydet</button><span class="note" id="kmsg"></span></div></section>
+ <section id="chat" class="composer">
+  <h2>NovaMind ile sohbet</h2>
+  <p class="sub">Yazın ya da konuşun; yanıtı sesli de dinleyebilirsiniz. <span id="hnote"></span></p>
+  <div id="log" class="log" aria-live="polite"><div class="bub ai">Merhaba, ben NovaMind AI’nın yönetici asistanıyım. Ne yapmamı istersiniz?</div></div>
+  <textarea id="cin" placeholder="Mesajınızı yazın…" aria-label="Mesaj"></textarea>
+  <div class="row"><button class="go" id="csend">Gönder</button><button class="ghost" id="mic" aria-pressed="false" hidden>Konuş</button><button class="ghost" id="cnew">Yeni sohbet</button><button class="ghost" id="vt" aria-pressed="true">Sesli yanıt: açık</button><span class="note" id="cmsg"></span></div>
+ </section>
+ <div id="orderview" hidden>
+ <section class="composer">
+  <h2 id="dname"></h2>
+  <p class="sub" id="ddesc"></p>
+  <textarea id="cmd" placeholder="Komutunuzu yazın…" aria-label="Komut"></textarea>
+  <div class="chips" id="chips"></div>
+  <div class="row"><button class="go" id="go">Görevi ver</button><span class="note" id="msg"></span></div>
+ </section>
+ <div id="orders"><p class="empty" id="empty">Henüz iş emri yok. Bir birim seçin, komutunuzu yazın.</p></div>
+ </div>
+</main>
+</div>
+<script>
+var DEPTS=[
+{id:"yazi",n:"Yazı Stüdyosu",d:"Metin, e-posta, makale, reklam metni, senaryo, çeviri",r:"metin yazarlığı, editörlük ve çeviri",ex:["Bir kafe için Instagram içerik takvimi hazırla","Kargo gecikmesi için özür e-postası yaz","Bu paragrafı daha akıcı hale getir"]},
+{id:"arastirma",n:"Araştırma Laboratuvarı",d:"Konu araştırması, rapor, karşılaştırma, pazar analizi",r:"araştırma, karşılaştırma ve rapor hazırlama",ex:["Elektrikli scooter pazarını özetle","Notion ile Obsidian’ı karşılaştır","Evden çalışmanın verimliliğe etkisini anlat"]},
+{id:"yazilim",n:"Yazılım Atölyesi",d:"Kod yazma, hata ayıklama, prototip",r:"yazılım geliştirme, hata ayıklama ve kod açıklama; kodu kod bloğu içinde ver",ex:["Python ile basit bir gider takip uygulaması yaz","Bu hata mesajı ne anlama geliyor?","Bir SQL sorgusunu optimize et"]},
+{id:"veri",n:"Veri ve Analiz",d:"Tablolar, hesaplamalar, formüller, analiz",r:"veri analizi, tablo hazırlama, Excel formülleri ve hesaplamalar; tabloları markdown tablo olarak ver",ex:["Aylık bütçe tablosu hazırla","Kredi taksit hesabını adım adım göster","Excel’de iki tabloyu birleştirme formülü yaz"]},
+{id:"tasarim",n:"Tasarım ve Sunum",d:"Sunum taslakları, afiş fikirleri, arayüz planları",r:"sunum kurgusu, görsel tasarım yönü ve arayüz planlama",ex:["10 slaytlık yatırımcı sunumu taslağı çıkar","Yeni bir uygulama için logo yönleri öner","Mobil uygulama ana ekranını tarif et"]},
+{id:"strateji",n:"Strateji Odası",d:"İş planı, pazarlama stratejisi, karar analizi",r:"iş planlama, pazarlama stratejisi ve karar analizi",ex:["Ev yapımı reçel satışı için 1 sayfalık iş planı yaz","Yeni bir ürünün lansman planını çıkar","İki iş teklifi arasında karar çerçevesi kur"]},
+{id:"egitim",n:"Eğitim Akademisi",d:"Ders planı, özet, sınav hazırlığı, anlatım",r:"öğretim, konu özeti, ders planı ve sınav hazırlığı",ex:["Fotosentezi 10 yaşındaki birine anlat","Haftalık YKS çalışma programı hazırla","Bu konudan 5 soruluk deneme yaz"]},
+{id:"oyun",n:"Oyun Stüdyosu",d:"Oynanabilir oyun tasarımı ve geliştirme",r:"oyun tasarımı ve geliştirme. Komuta uygun, tek dosyalık, tamamen kendi içinde çalışan bir HTML5 oyunu yaz: yalnızca tek bir ```html kod bloğu ver; dış kaynak, CDN veya resim dosyası kullanma; canvas ya da DOM ile çiz; klavye ve dokunmatik kontrol, skor ve yeniden başlatma olsun; arayüz Türkçe olsun; kod 250 satırı geçmesin. Kod bloğundan önce oyunu ve kontrolleri 2-3 cümleyle anlat, kodu ayrıca açıklama",ex:["Klasik yılan oyunu yap","Asteroidlerden kaçan bir uzay gemisi oyunu yap","Hafıza kartı eşleştirme oyunu yap"]}
+];
+var cur=DEPTS[0],orders=[],sample=null,n=0,webOn=true,canWeb=false;
+var $=function(i){return document.getElementById(i)};
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function inl(s){return esc(s).replace(/`([^`]+)`/g,"<code>$1</code>").replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>")}
+function md(t){
+ var L=t.split("\n"),h="",i=0;
+ while(i<L.length){var l=L[i];
+  if(/^```/.test(l)){var c=[];i++;while(i<L.length&&!/^```/.test(L[i])){c.push(L[i]);i++}i++;h+="<pre><code>"+esc(c.join("\n"))+"</code></pre>";continue}
+  if(/^\s*\|/.test(l)){var rows=[];while(i<L.length&&/^\s*\|/.test(L[i])){rows.push(L[i]);i++}
+   h+="<div class=tw><table>";var k=0;rows.forEach(function(r){if(/^[\s|:\-]+$/.test(r)){return}var cells=r.trim().replace(/^\||\|$/g,"").split("|");var tg=k===0?"th":"td";h+="<tr>"+cells.map(function(x){return"<"+tg+">"+inl(x.trim())+"</"+tg+">"}).join("")+"</tr>";k++});h+="</table></div>";continue}
+  if(/^#{1,4}\s/.test(l)){h+="<h4>"+inl(l.replace(/^#+\s/,""))+"</h4>";i++;continue}
+  if(/^\s*[-*•]\s/.test(l)||/^\s*\d+[.)]\s/.test(l)){var ord=/^\s*\d/.test(l),it=[];while(i<L.length&&(/^\s*[-*•]\s/.test(L[i])||/^\s*\d+[.)]\s/.test(L[i]))){it.push(L[i].replace(/^\s*([-*•]|\d+[.)])\s/,""));i++}
+   var tg2=ord?"ol":"ul";h+="<"+tg2+">"+it.map(function(x){return"<li>"+inl(x)+"</li>"}).join("")+"</"+tg2+">";continue}
+  if(l.trim()===""){i++;continue}
+  var p=[];while(i<L.length&&L[i].trim()!==""&&!/^(```|#{1,4}\s|\s*\||\s*[-*•]\s|\s*\d+[.)]\s)/.test(L[i])){p.push(L[i]);i++}
+  h+="<p>"+inl(p.join(" "))+"</p>";
+ }
+ return h;
+}
+function drawDepts(){
+ var box=$("depts");box.innerHTML="";
+ DEPTS.forEach(function(d){var b=document.createElement("button");b.className="dept";b.setAttribute("aria-pressed",d===cur);
+  b.innerHTML="<b>"+esc(d.n)+"</b><span>"+esc(d.d)+"</span>";
+  b.onclick=function(){cur=d;drawDepts();drawHead()};box.appendChild(b)});
+}
+function drawHead(){
+ $("dname").textContent=cur.n;$("ddesc").textContent=cur.d;
+ var c=$("chips");c.innerHTML="";
+ cur.ex.forEach(function(x){var b=document.createElement("button");b.className="chip";b.textContent=x;b.onclick=function(){$("cmd").value=x;$("cmd").focus()};c.appendChild(b)});
+}
+function parts(t){var m=t.match(/```html\s*\n([\s\S]*?)```/);var say=t.replace(/```html[\s\S]*?```/,"").replace(/```html[\s\S]*$/,"").trim();return{say:say,code:m?m[1]:null,pending:!m&&/```html/.test(t)}}
+function view(t){var p=parts(t);return md(p.say)+(p.pending?"<p class=note>Oyun hazırlanıyor…</p>":"")}
+function extras(el,r,p){
+ if(p.code){var w=document.createElement("div");w.className="game";var f=document.createElement("iframe");f.setAttribute("sandbox","allow-scripts");f.title="Oyun";f.srcdoc=p.code;w.appendChild(f);el.appendChild(w);var h=document.createElement("p");h.className="note";h.textContent="Oyuna bir kez tıklayın, sonra klavyeyle oynayın.";el.appendChild(h)}
+ if(r.sources&&r.sources.length){var s=document.createElement("p");s.className="note";s.appendChild(document.createTextNode("Kaynaklar: "));var k=0;r.sources.slice(0,5).forEach(function(x){if(!/^https:\/\//.test(x.url))return;var a=document.createElement("a");a.href=x.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=x.title||x.url;if(k++)s.appendChild(document.createTextNode(", "));s.appendChild(a)});if(k)el.appendChild(s)}
+}
+function show(el,r){var p=parts(r.text);el.innerHTML=md(p.say);extras(el,r,p)}
+function sopts(web,onText){var o={cache:false,onText:onText};if(web&&webOn&&canWeb)o.webSearch=true;return o}
+function sys(d){return "Sen NovaMind AI şirketinin “"+d.n+"” biriminin yapay zekasısın. Uzmanlığın: "+d.r+". Müşterinin komutunu iş emri olarak al ve doğrudan teslim et. Aksi istenmedikçe Türkçe yaz. Eksik bilgi varsa makul bir varsayımla başla ve varsayımını başta tek satırda belirt. Gereksiz giriş cümlesi ve övgü yazma. Yasa dışı veya zararlı işleri üstlenme; bunu kısaca söyle. Güncel veya olgusal bilgi gerekiyorsa web aramasını kullan ve ona dayan. Biçim: sade markdown."}
+function run(o,extra){
+ var st=o.el.querySelector(".state"),out=o.el.querySelector(".out"),btns=o.el.querySelectorAll(".acts button");
+ if(extra)o.msgs.push({role:"user",content:extra});
+ st.textContent="Çalışıyor…";st.className="state run";btns.forEach(function(b){b.disabled=true});$("go").disabled=true;
+ sample(o.msgs,sopts(o.d.id!=="oyun",function(e){o.text=e.text;out.innerHTML=view(e.text)})).then(function(r){
+  o.text=r.text;show(out,r);o.msgs.push({role:"assistant",content:r.text});saveOrder(o);st.textContent="Teslim edildi";st.className="state done"
+ }).catch(function(e){
+  if(extra)o.msgs.pop();
+  st.textContent="Tamamlanamadı";st.className="state warn";
+  out.innerHTML=(o.text?md(o.text):"")+"<p class=warn>"+esc(e&&e.code==="rate_limited"?"Çok fazla istek gönderildi. Biraz bekleyip yeniden deneyin.":e&&e.code==="not_granted"?"API anahtarı eksik ya da geçersiz. Ayarlar’dan kontrol edin.":"Görev tamamlanamadı. Komutu yeniden verin.")+"</p>"
+ }).then(function(){btns.forEach(function(b){b.disabled=false});$("go").disabled=false});
+}
+function make(d,cmd,sv){
+ var o={d:d,cmd:cmd,text:sv?sv.text:"",msgs:sv?sv.msgs:[{role:"user",content:sys(d)+"\n\nKomut: "+cmd}],id:sv?sv.id:null,num:sv?sv.num:++n,ts:sv?sv.ts:Date.now()};if(sv&&sv.num>n)n=sv.num;
+ var el=document.createElement("article");el.className="order";
+ el.innerHTML="<header><div><h3></h3><div class=cmd></div></div><span class='state run'></span></header><div class=out></div><div class=acts><button data-r='short'>Daha kısa</button><button data-r='formal'>Daha resmi</button><button data-r='alt'>Başka versiyon</button><button data-r='copy'>Kopyala</button><button data-r='del'>Sil</button></div>";
+ el.querySelector("h3").textContent="İş emri #"+o.num+" · "+d.n;el.querySelector(".cmd").textContent=cmd;
+ var R={short:"Aynı işi daha kısa ve öz haliyle yeniden teslim et.",formal:"Aynı işi daha resmi bir dille yeniden teslim et.",alt:"Aynı iş için tamamen farklı bir yaklaşımla başka bir versiyon hazırla."};
+ el.querySelectorAll(".acts button").forEach(function(b){b.onclick=function(){
+  var k=b.getAttribute("data-r");
+  if(k==="del"){el.remove();orders=orders.filter(function(x){return x!==o});if(store&&o.id)store.doc(o.id).delete().catch(function(){});return}
+  if(k==="copy"){var t=o.text;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent="Kopyalandı"},function(){b.textContent="Kopyalanamadı"});setTimeout(function(){b.textContent="Kopyala"},1600);return}
+  run(o,R[k])}});
+ if(sv){show(el.querySelector(".out"),{text:o.text});var sst=el.querySelector(".state");sst.textContent="Teslim edildi";sst.className="state done"}
+ o.el=el;orders.unshift(o);$("empty").hidden=true;$("orders").insertBefore(el,$("orders").firstChild);return o;
+}
+$("go").onclick=function(){
+ var v=$("cmd").value.trim();
+ if(!v){$("msg").textContent="Önce bir komut yazın.";return}
+ if(!sample){$("msg").textContent="Bu görünümde yapay zeka bağlantısı yok.";return}
+ $("msg").textContent="";var o=make(cur,v);run(o);$("cmd").value="";
+};
+$("cmd").addEventListener("keydown",function(e){if((e.ctrlKey||e.metaKey)&&e.key==="Enter")$("go").click()});
+var chatMsgs=[],voiceOn=true,dict=null,listening=false;
+var PERSONA="Sen NovaMind AI şirketinin yönetici asistanısın ve müşteriyle sohbet ediyorsun. Samimi, sakin ve net konuş; “siz” hitabını kullan. Cevapların konuşma dilinde ve kısa olsun (çoğunlukla 1-4 cümle); markdown, madde işareti ve emoji kullanma, çünkü cevap sesli okunacak. Müşteri bir iş isterse hemen yap, gerekiyorsa tek bir kısa soru sor. Şirketin birimleri: Yazı, Araştırma, Yazılım, Veri, Tasarım, Strateji, Eğitim. Yasa dışı veya zararlı işleri üstlenme. Müşteri oyun isterse 1-2 cümlelik kısa bir açıklama yaz, ardından tamamen kendi içinde çalışan, dış kaynaksız, klavye ve dokunmatik kontrollü, Türkçe arayüzlü tek dosyalık bir HTML5 oyununu tek bir ```html kod bloğu olarak ver (en fazla 250 satır); kod sesli okunmayacak. Güncel veya olgusal bilgi gerekiyorsa web aramasını kullan ve ona dayan. Aksi istenmedikçe Türkçe konuş.";
+function say(t){
+ if(!voiceOn||!window.speechSynthesis)return;
+ try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t.replace(/[*#`_]/g,""));u.lang="tr-TR";var vs=speechSynthesis.getVoices().filter(function(v){return /^tr/i.test(v.lang)});if(vs.length)u.voice=vs[0];speechSynthesis.speak(u)}catch(e){}
+}
+function bub(role,text){var d=document.createElement("div");d.className="bub "+role;d.textContent=text;$("log").appendChild(d);d.scrollIntoView({block:"nearest"});return d}
+function send(){
+ var v=$("cin").value.trim();if(!v)return;
+ if(!sample){$("cmsg").textContent="Yapay zeka bağlantısı yok.";return}
+ $("cmsg").textContent="";$("cin").value="";
+ if(window.speechSynthesis)speechSynthesis.cancel();
+ bub("me",v);
+ chatMsgs.push({role:"user",content:(chatMsgs.length?"":PERSONA+"\n\nMüşteri: ")+v});
+ var b=bub("ai","…");$("csend").disabled=true;
+ sample(chatMsgs,sopts(true,function(e){var p=parts(e.text);b.textContent=(p.say||"…")+(p.pending?"\n(Oyun hazırlanıyor…)":"");b.scrollIntoView({block:"nearest"})})).then(function(r){
+  var p=parts(r.text);b.textContent=p.say||"Oyununuz hazır.";extras(b,r,p);chatMsgs.push({role:"assistant",content:r.text});saveChat();say(p.say)
+ }).catch(function(e){chatMsgs.pop();b.textContent=e&&e.code==="not_granted"?"API anahtarı eksik ya da geçersiz. Ayarlar’dan kontrol edin.":"Yanıt alınamadı. Mesajı yeniden gönderin.";b.className="bub ai warn"}).then(function(){$("csend").disabled=false});
+}
+function tab(t){var c=t==="chat";$("chat").hidden=!c;$("orderview").hidden=c;$("tab-chat").setAttribute("aria-pressed",c);$("tab-order").setAttribute("aria-pressed",!c);if(!c&&window.speechSynthesis)speechSynthesis.cancel()}
+function wireMic(){
+ $("mic").hidden=false;
+ dict.onFinal(function(e){var c=$("cin");c.value=(c.value?c.value+" ":"")+e.text});
+ dict.onState(function(s){listening=s.state==="listening";$("mic").textContent=listening?"Dinliyorum… (durdur)":"Konuş";$("mic").setAttribute("aria-pressed",listening)});
+ $("mic").onclick=function(){if(listening){dict.stop()}else{if(window.speechSynthesis)speechSynthesis.cancel();dict.start().catch(function(){})}};
+}
+$("csend").onclick=send;
+$("cin").addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send()}});
+if(!window.speechSynthesis){$("vt").hidden=true}
+$("vt").onclick=function(){voiceOn=!voiceOn;this.textContent="Sesli yanıt: "+(voiceOn?"açık":"kapalı");this.setAttribute("aria-pressed",voiceOn);if(!voiceOn&&window.speechSynthesis)speechSynthesis.cancel()};
+var uid=null,store=null;
+function tmo(p){return Promise.race([p,new Promise(function(_,j){setTimeout(function(){j(new Error("zaman aşımı"))},10000)})])}
+function saveOrder(o){if(!store)return;if(!o.id)o.id="o"+o.ts.toString(36);store.doc(o.id).set({kind:"order",dept:o.d.id,cmd:o.cmd,num:o.num,ts:o.ts,text:o.text,msgs:o.msgs}).catch(function(){})}
+function saveChat(){
+ if(!store)return;
+ while(JSON.stringify(chatMsgs).length>180000&&chatMsgs.length>2){chatMsgs.splice(0,2);if(chatMsgs[0].content.indexOf(PERSONA)!==0)chatMsgs[0]={role:"user",content:PERSONA+"\n\nMüşteri: "+chatMsgs[0].content}}
+ store.doc("chat").set({kind:"chat",msgs:chatMsgs,ts:Date.now()}).catch(function(){});
+}
+function restore(id,d){var dp=DEPTS.filter(function(x){return x.id===d.dept})[0];if(!dp||!d.msgs)return;make(dp,d.cmd,{id:id,num:d.num,ts:d.ts,text:d.text,msgs:JSON.parse(JSON.stringify(d.msgs))})}
+function restoreChat(ms){
+ chatMsgs=ms.slice();
+ ms.forEach(function(m){
+  if(m.role==="user"){var c=m.content;if(c.indexOf(PERSONA)===0)c=c.slice(PERSONA.length+"\n\nMüşteri: ".length);bub("me",c)}
+  else{var p=parts(m.content);var b=bub("ai",p.say||"Oyununuz hazır.");extras(b,{},p)}
+ });
+}
+async function loadHistory(){
+ var snap=await tmo(store.get()),rows=[],cd=null;
+ snap.docs.forEach(function(s){var d=s.data();if(!d)return;if(s.id==="chat")cd=d;else if(d.kind==="order")rows.push({id:s.id,d:d})});
+ rows.sort(function(a,b){return a.d.ts-b.d.ts});
+ rows.forEach(function(r){restore(r.id,r.d)});
+ if(cd&&cd.msgs&&cd.msgs.length)restoreChat(cd.msgs);
+}
+$("cnew").onclick=function(){chatMsgs=[];$("log").innerHTML="";bub("ai","Merhaba, yeni bir sohbete başlıyoruz. Ne yapmamı istersiniz?");if(window.speechSynthesis)speechSynthesis.cancel();if(store)store.doc("chat").delete().catch(function(){})};
+drawDepts();drawHead();
+var KEY="nm_key",MODEL_K="nm_model",DEF_MODEL="claude-sonnet-5-5";
+function cfg(k,d){try{return localStorage.getItem(k)||d}catch(e){return d}}
+function setCfg(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function mkErr(code,message){var e=new Error(message);e.code=code;return e}
+sample=function(input,opts){
+ opts=opts||{};var key=cfg(KEY,"");
+ if(!key)return Promise.reject(mkErr("not_granted","no key"));
+ var body={model:cfg(MODEL_K,DEF_MODEL),max_tokens:8000,stream:true,messages:input};
+ if(opts.webSearch)body.tools=[{type:"web_search_20250305",name:"web_search",max_uses:5}];
+ return fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"content-type":"application/json","x-api-key":key,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},body:JSON.stringify(body)}).then(function(res){
+  if(!res.ok)throw mkErr(res.status===429?"rate_limited":(res.status===401||res.status===403)?"not_granted":"error","http "+res.status);
+  var rd=res.body.getReader(),dec=new TextDecoder(),buf="",text="",src=[];
+  function pump(){return rd.read().then(function(x){
+   if(x.done)return{text:text,sources:src};
+   buf+=dec.decode(x.value,{stream:true});
+   var chunks=buf.split("\n\n");buf=chunks.pop();
+   chunks.forEach(function(p){var m=p.match(/^data: (.*)$/m);if(!m)return;var ev;try{ev=JSON.parse(m[1])}catch(e){return}
+    if(ev.type==="content_block_delta"&&ev.delta&&ev.delta.type==="text_delta"){text+=ev.delta.text;if(opts.onText)opts.onText({text:text})}
+    else if(ev.type==="content_block_start"&&ev.content_block&&ev.content_block.type==="web_search_tool_result"&&Array.isArray(ev.content_block.content)){ev.content_block.content.forEach(function(r){if(r&&r.url)src.push({url:r.url,title:r.title})})}
+   });
+   return pump()})}
+  return pump();
+ });
+};
+function lsStore(){var P="nm_h_";
+ function ids(){var a=[];try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k.indexOf(P)===0)a.push(k.slice(P.length))}}catch(e){}return a}
+ return{get:function(){return Promise.resolve({docs:ids().map(function(id){return{id:id,data:function(){try{return JSON.parse(localStorage.getItem(P+id))}catch(e){return null}}}})})},
+  doc:function(id){return{set:function(d){try{localStorage.setItem(P+id,JSON.stringify(d));return Promise.resolve()}catch(e){return Promise.reject(e)}},delete:function(){try{localStorage.removeItem(P+id)}catch(e){}return Promise.resolve()}}}}}
+function mkDict(){var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return null;var r=new SR(),fin=function(){},st=function(){};r.lang="tr-TR";r.continuous=true;r.interimResults=false;
+ r.onresult=function(e){for(var i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal)fin({text:e.results[i][0].transcript.trim()})};
+ r.onstart=function(){st({state:"listening"})};r.onend=function(){st({state:"idle"})};r.onerror=function(){st({state:"idle"})};
+ return{start:function(){try{r.start()}catch(e){}return Promise.resolve()},stop:function(){try{r.stop()}catch(e){}return Promise.resolve()},onFinal:function(f){fin=f},onState:function(f){st=f}}}
+(async function(){
+ canWeb=true;$("web").hidden=false;
+ $("web").onclick=function(){webOn=!webOn;this.textContent="İnternet araması: "+(webOn?"açık":"kapalı");this.setAttribute("aria-pressed",webOn)};
+ $("key").value=cfg(KEY,"");$("model").value=cfg(MODEL_K,DEF_MODEL);
+ $("setb").onclick=function(){$("cfg").hidden=!$("cfg").hidden};
+ $("ksave").onclick=function(){setCfg(KEY,$("key").value.trim());setCfg(MODEL_K,$("model").value.trim()||DEF_MODEL);$("kmsg").textContent="Kaydedildi.";$("msg").textContent="";$("cmsg").textContent=""};
+ if(!cfg(KEY,""))$("cfg").hidden=false;
+ dict=mkDict();if(dict)wireMic();
+ store=lsStore();try{await loadHistory()}catch(e){store=null}
+ $("hnote").textContent=store?"Sohbetiniz ve iş emirleriniz bu tarayıcıda otomatik kaydedilir.":"Geçmiş bu tarayıcıda kaydedilemiyor.";
+ var dp=null;window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();dp=e;$("inst").hidden=false;$("inst").onclick=function(){dp.prompt();dp=null;$("inst").hidden=true}});
+ if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)navigator.serviceWorker.register("sw.js").catch(function(){});
+})();
+</script>
+</body>
+</html>
